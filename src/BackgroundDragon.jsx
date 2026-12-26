@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const BackgroundDragon = ({ fireBreathing }) => {
   const [activeSection, setActiveSection] = useState('home');
@@ -53,7 +53,7 @@ const BackgroundDragon = ({ fireBreathing }) => {
       pointerEvents: 'none', // Ensures web content remains clickable
       overflow: 'hidden'
     }}>
-      <motion.div
+      <Motion.div
         animate={activeSection}
         variants={sectionVariants}
         initial="home"
@@ -84,11 +84,11 @@ const BackgroundDragon = ({ fireBreathing }) => {
             mixBlendMode: 'screen' 
           }}
         />
-      </motion.div>
+      </Motion.div>
       
       {/* Fake fire breathing background glow overlay */}
       {fireBreathing && (
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 0.6, scale: 1.2 }}
           transition={{ duration: 0.3 }}
