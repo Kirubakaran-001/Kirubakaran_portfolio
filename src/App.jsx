@@ -25,6 +25,8 @@ import {
   Camera,
   Sun,
   Moon,
+  Download,
+  FileText,
   X
 } from 'lucide-react';
 import './index.css';
@@ -174,13 +176,21 @@ const Hero = () => (
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.3 }}
-      style={{ display: 'flex', gap: '1.25rem' }}
+      style={{ display: 'flex', gap: '1.15rem', flexWrap: 'wrap', justifyContent: 'center' }}
     >
       <a href="#projects" className="btn-primary">
         View Projects <ChevronRight size={20} />
       </a>
       <a href="#achievements" className="btn-secondary">
         Achievements
+      </a>
+      <a
+        href="/Kirubakaran_S_Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn-secondary"
+      >
+        <FileText size={18} /> Resume
       </a>
     </Motion.div>
   </section>
@@ -240,13 +250,32 @@ const About = () => {
             <strong style={{ color: 'var(--text-primary)' }}>Electronics and Communication Engineering</strong> student at{' '}
             <strong style={{ color: 'var(--text-primary)' }}>Bannari Amman Institute of Technology</strong> focused on building reliable digital hardware and connected embedded systems.
           </p>
-          <p>
+          <p style={{ marginBottom: '1.5rem' }}>
             My work centers on{' '}
             <strong style={{ color: 'var(--text-primary)' }}>
               Digital Design, VLSI, FPGA, Embedded Systems, and IoT
             </strong>
             —from synthesizable Verilog processors and Xilinx Spartan-7 accelerators to Cadence RTL-to-GDSII flows and sensor-driven edge platforms.
           </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+            <a
+              href="/Kirubakaran_S_Resume.pdf"
+              download="Kirubakaran_S_Resume.pdf"
+              className="btn-primary"
+              style={{ padding: '0.65rem 1.4rem', fontSize: '0.92rem' }}
+            >
+              <Download size={16} /> Download Resume (PDF)
+            </a>
+            <a
+              href="/Kirubakaran_S_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              style={{ padding: '0.65rem 1.3rem', fontSize: '0.92rem' }}
+            >
+              <ExternalLink size={16} /> View Resume
+            </a>
+          </div>
         </Motion.div>
 
         <Motion.div
